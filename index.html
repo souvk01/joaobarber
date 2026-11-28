@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Barbearia Seu João — cadastro, agendamento de cortes, valores e dúvidas">
+  <title>Barbearia Seu João</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ============ LOGIN / CADASTRO ============ -->
+    <div id="auth">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><span class="pole"></span></span>
+          <span class="brand-text">
+            <span class="brand-top">BARBEARIA</span>
+            <strong>SEU JOÃO</strong>
+          </span>
+        </div>
+
+        <nav class="tabs" role="tablist" aria-label="Acesso à conta">
+          <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="screen-entrar" data-tab="entrar">Entrar</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="screen-cadastrar" data-tab="cadastrar">Cadastrar</button>
+        </nav>
+      </header>
+
+      <main class="card">
+        <aside class="brand-panel" aria-hidden="true">
+          <div class="panel-inner">
+            <span class="eyebrow">Tradição &amp; estilo</span>
+            <h2>Seu corte,<br><em>no seu tempo.</em></h2>
+            <p>Agende seu horário na Barbearia Seu João e deixe o resto com a gente.</p>
+            <div class="panel-line"></div>
+            <ul class="benefits">
+              <li><span>✦</span> Agendamento rápido</li>
+              <li><span>✦</span> Horário reservado só para você</li>
+              <li><span>✦</span> Atendimento de verdade</li>
+            </ul>
+          </div>
+          <div class="panel-footer">EST. 2026 &nbsp;•&nbsp; BARBEARIA SEU JOÃO</div>
+        </aside>
+
+        <section class="form-panel">
+          <!-- ABA INICIAL / ENTRAR -->
+          <div class="screen active" id="screen-entrar" role="tabpanel" tabindex="0">
+            <span class="screen-label">aba inicial</span>
+            <h1>Entre na sua conta</h1>
+            <p class="subtitle">Use seu e-mail e senha para acessar o agendamento.</p>
+
+            <form id="form-entrar" novalidate autocomplete="off">
+              <div class="field">
+                <label for="login-email">E-mail</label>
+                <input id="login-email" name="email" type="email" autocomplete="off" data-lpignore="true" data-1p-ignore="true" placeholder="exemplo@exemplo.com" required>
+                <small class="error" id="erro-login-email"></small>
+              </div>
+
+              <div class="field">
+                <label for="login-senha">Senha</label>
+                <div class="input-wrap">
+                  <input id="login-senha" name="senha" type="password" maxlength="20" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" placeholder="Sua senha" required>
+                  <button type="button" class="toggle-senha" data-para="login-senha" aria-label="Mostrar senha">👁</button>
+                </div>
+                <small class="error" id="erro-login-senha"></small>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Entrar</button>
+            </form>
+
+            <p class="switch">Ainda não tem conta? <button type="button" data-go="cadastrar">Cadastre-se</button></p>
+          </div>
+
+          <!-- ABA DE CADASTRO -->
+          <div class="screen" id="screen-cadastrar" role="tabpanel" tabindex="0" hidden>
+            <span class="screen-label">cadastro</span>
+            <h1>Crie sua conta</h1>
+            <p class="subtitle">Preencha seus dados para começar a agendar seu corte.</p>
+
+            <form id="form-cadastrar" novalidate autocomplete="off">
+              <div class="field">
+                <label for="cad-nome">Nome</label>
+                <input id="cad-nome" name="nome" type="text" autocomplete="off" data-lpignore="true" data-1p-ignore="true" placeholder="Seu nome completo" required>
+                <small class="error" id="erro-cad-nome"></small>
+              </div>
+
+              <div class="field">
+                <label for="cad-email">E-mail</label>
+                <input id="cad-email" name="email" type="email" autocomplete="off" data-lpignore="true" data-1p-ignore="true" placeholder="exemplo@exemplo.com" required>
+                <small class="error" id="erro-cad-email"></small>
+              </div>
+
+              <div class="field">
+                <label for="cad-telefone">Número telefone</label>
+                <input id="cad-telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="off" data-lpignore="true" data-1p-ignore="true" placeholder="99 999-999999" required>
+                <small class="error" id="erro-cad-telefone"></small>
+              </div>
+
+              <div class="field">
+                <label for="cad-senha">Senha <span class="hint">6 a 20 caracteres</span></label>
+                <div class="input-wrap">
+                  <input id="cad-senha" name="senha" type="password" maxlength="20" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" placeholder="Ex.: Joao@123" required>
+                  <button type="button" class="toggle-senha" data-para="cad-senha" aria-label="Mostrar senha">👁</button>
+                </div>
+                <small class="error" id="erro-cad-senha"></small>
+                <small class="ajuda">Use letras, números e um caractere especial (ex.: @, #, !).</small>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="btn-cadastrar">Cadastrar</button>
+            </form>
+
+            <button type="button" class="btn btn-ghost" id="btn-ir-entrar" hidden>Ir para Entrar</button>
+
+            <p class="switch">Já tem conta? <button type="button" data-go="entrar">Vá para entrar</button></p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">Barbearia Seu João &nbsp;•&nbsp; Seus dados ficam salvos no banco de dados deste app.</footer>
+    </div>
+
+    <!-- ============ ABA PRINCIPAL ============ -->
+    <section class="site" id="site-principal" hidden>
+      <header class="site-header">
+        <div class="brand brand-clara">
+          <span class="brand-mark" aria-hidden="true"><span class="pole"></span></span>
+          <span class="brand-text">
+            <span class="brand-top">BARBEARIA</span>
+            <strong>SEU JOÃO</strong>
+          </span>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Menu principal">
+          <a href="#agendar" class="nav-agendar"><span aria-hidden="true">✂</span> Agendar</a>
+          <a href="#minha-conta">Minha conta</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a href="#quem-somos">Quem somos?</a>
+          <a href="#contato">Contato</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </nav>
+
+        <div class="header-user">
+          <span id="usuario-header">Cliente</span>
+          <button type="button" class="btn-sair" id="btn-sair">Sair</button>
+        </div>
+      </header>
+
+      <main class="site-main">
+       <div id="pagina-principal">
+        <section class="hero">
+          <span class="eyebrow">Bem-vindo à Barbearia Seu João</span>
+          <h1>Olá, <span id="nome-usuario">cliente</span>!</h1>
+          <p>Somos a barbearia do João! Aqui você tem serviço de barbearia de qualidade e eficiência!</p>
+          <button type="button" class="btn-agendar" id="btn-agendar"><span aria-hidden="true">✂</span> Agendar meu corte</button>
+          <p class="hero-aviso">Escolha o serviço, o dia e o horário. Seus agendamentos aparecem na sua conta.</p>
+        </section>
+
+        <section class="site-section" id="minha-conta">
+          <div class="section-head">
+            <span class="eyebrow">Seu espaço</span>
+            <h2>Minha conta</h2>
+          </div>
+          <div class="conta-card">
+            <div class="conta-avatar" id="conta-iniciais">–</div>
+            <div class="conta-dados">
+              <h3 id="conta-nome">Cliente</h3>
+              <dl>
+                <div><dt>E-mail</dt><dd id="conta-email">—</dd></div>
+                <div><dt>Telefone</dt><dd id="conta-telefone">—</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="meus-agendamentos">
+            <h3>Meus agendamentos</h3>
+            <div class="lista-agendamentos" id="lista-agendamentos">
+              <p class="vazio">Você ainda não tem horários agendados.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="site-section" id="valores">
+          <div class="section-head">
+            <span class="eyebrow">O que oferecemos</span>
+            <h2>Valores:</h2>
+          </div>
+
+          <div class="preco-lista">
+            <article class="preco-item"><div><span>Corte cabelo</span><strong>Social</strong></div><b>25,00$</b></article>
+            <article class="preco-item"><div><span>Corte cabelo</span><strong>Degradê</strong></div><b>30,00$</b></article>
+            <article class="preco-item"><div><span>Corte cabelo</span><strong>Militar</strong></div><b>20,00$</b></article>
+            <article class="preco-item"><div><span>Sobrancelha</span><strong>Acabamento</strong></div><b>10,00$</b></article>
+            <article class="preco-item"><div><span>Barba</span><strong>Aparo e modelagem</strong></div><b>20,00$</b></article>
+            <article class="preco-item"><div><span>Química</span><strong>Tratamento</strong></div><b>50,00$</b></article>
+          </div>
+        </section>
+
+        <div class="duas-colunas">
+          <section class="site-section" id="quem-somos">
+            <span class="eyebrow">Sobre nós</span>
+            <h2>Quem somos?</h2>
+            <p>Somos a barbearia do João! Aqui você tem serviço de barbearia de qualidade e eficiência!</p>
+          </section>
+
+          <section class="site-section" id="duvidas">
+            <span class="eyebrow">Perguntas frequentes</span>
+            <h2>Dúvidas</h2>
+            <details class="faq" open>
+              <summary>Devo confiar?</summary>
+              <p>Temos os melhores funcionários e ferramentas de trabalho de qualidade!</p>
+            </details>
+          </section>
+        </div>
+
+        <section class="site-section contato" id="contato">
+          <span class="eyebrow">Fale com a gente</span>
+          <h2>Contato</h2>
+          <div class="contato-links">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
+        </section>
+       </div>
+
+        <!-- ============ ABA DE AGENDAMENTO ============ -->
+        <section class="agendamento-view" id="agendamento" hidden>
+          <button type="button" class="btn-voltar" id="btn-voltar">← Voltar para a página inicial</button>
+
+          <div class="section-head">
+            <span class="eyebrow">Novo agendamento</span>
+            <h2>Agendar corte</h2>
+            <p>Escolha o serviço, o dia no calendário e um dos horários disponíveis (de hora em hora).</p>
+          </div>
+
+          <div class="agenda-etapas">
+            <div class="agenda-etapa">
+              <h3><span>1</span> Serviço</h3>
+              <select id="ag-servico" aria-label="Escolha o serviço"></select>
+            </div>
+
+            <div class="agenda-etapa">
+              <h3><span>2</span> Dia</h3>
+              <div class="calendario">
+                <div class="calendario-cabecalho">
+                  <button type="button" id="mes-anterior" aria-label="Mês anterior">‹</button>
+                  <strong id="mes-atual">—</strong>
+                  <button type="button" id="mes-proximo" aria-label="Próximo mês">›</button>
+                </div>
+                <div class="calendario-semana" aria-hidden="true">
+                  <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                </div>
+                <div class="calendario-dias" id="calendario-dias"></div>
+              </div>
+            </div>
+
+            <div class="agenda-etapa">
+              <h3><span>3</span> Horário</h3>
+              <p class="horarios-dica" id="horarios-dica">Selecione um dia no calendário para ver os horários.</p>
+              <div class="horarios" id="horarios"></div>
+            </div>
+          </div>
+
+          <div class="agenda-confirmar">
+            <p id="resumo-agendamento">Nenhum horário selecionado.</p>
+            <button type="button" class="btn btn-primary" id="confirmar-agendamento" disabled>Confirmar agendamento</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">BARBEARIA SEU JOÃO &nbsp;•&nbsp; EST. 2026 &nbsp;•&nbsp; AGENDE SEU CORTE</footer>
+    </section>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
